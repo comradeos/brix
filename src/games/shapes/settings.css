@@ -1,0 +1,152 @@
+.settings-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.settings-toggle[hidden] { display: none; }
+
+.settings-toggle::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  clip-path: polygon(
+    38% 0, 62% 0, 67% 15%, 76% 22%, 91% 19%, 100% 37%, 89% 48%, 89% 52%,
+    100% 63%, 91% 81%, 76% 78%, 67% 85%, 62% 100%, 38% 100%, 33% 85%,
+    24% 78%, 9% 81%, 0 63%, 11% 52%, 11% 48%, 0 37%, 9% 19%, 24% 22%, 33% 15%
+  );
+  mask: radial-gradient(circle, transparent 25%, #000 26%);
+}
+
+.settings-toggle:hover, .settings-actions button:not(:disabled):hover {
+  border-color: var(--lcd-ink);
+}
+
+.settings-toggle:hover, .settings-toggle:focus-visible {
+  background: var(--lcd-control-active);
+}
+
+.settings-dialog {
+  width: min(650px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: clamp(14px, 4vw, 24px);
+  overflow: auto;
+  border: 1px solid var(--lcd-muted);
+  border-radius: 8px;
+  background-image: radial-gradient(#50613b30 .65px, transparent .85px), var(--lcd-surface);
+  background-size: 7px 7px, cover;
+  box-shadow: inset 0 2px 7px #56604375, 0 18px 60px #08061199;
+}
+
+.settings-dialog::backdrop { background: #11190fba; }
+
+.settings-form { display: grid; gap: 16px; }
+
+.settings-form h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.settings-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.shape-settings {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shape-settings legend { font-weight: 700; }
+
+.settings-actions p {
+  margin: 0;
+  color: var(--lcd-muted);
+  font-size: .875rem;
+}
+
+.shape-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.shape-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 6px 8px;
+  border: 1px solid var(--lcd-border);
+  border-radius: 5px;
+  background: var(--lcd-control);
+  cursor: pointer;
+}
+
+.shape-option:has(:checked) {
+  border-color: var(--lcd-muted);
+  background: var(--lcd-control-active);
+}
+
+.shape-option input {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--lcd-muted);
+}
+
+.shape-option canvas { color: var(--lcd-muted); }
+
+.shape-copy {
+  display: grid;
+  min-width: 0;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.shape-copy small { color: var(--lcd-muted); }
+
+.settings-error {
+  margin: 0;
+  color: #69432c;
+  font-size: .875rem;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+}
+
+.settings-actions p { margin-inline-end: auto; }
+
+.settings-actions button {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.settings-actions button[type="submit"] {
+  border-color: var(--lcd-ink);
+  background: var(--lcd-muted);
+  color: #e6efc1;
+}
+
+.settings-actions button[type="submit"]:not(:disabled):hover { background: var(--lcd-ink); }
+.settings-actions button[type="submit"]:focus-visible { box-shadow: inset 0 -2px #e6efc1; }
+
+.settings-actions button:disabled {
+  opacity: .55;
+  cursor: default;
+}

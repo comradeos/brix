@@ -1,0 +1,154 @@
+.arcade {
+  --inset: clamp(10px, 2vw, 24px);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+}
+
+.lcd {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  box-shadow: inset 0 2px 7px #566043b3, 0 0 0 2px #1b1823;
+}
+
+.playfield {
+  position: relative;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+  background-color: #aeba822e;
+  background-image: radial-gradient(#50613b41 .7px, transparent .85px);
+  background-size: 7px 7px;
+  border-block-start: 1px solid var(--lcd-border);
+  box-shadow: inset 0 1px 5px #5660433b;
+}
+
+.playfield:has(#board:focus-visible) {
+  box-shadow: inset 0 0 0 2px #405233;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.screen-stats {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 420px) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--inset);
+  padding: 10px var(--inset);
+}
+
+.screen-controls {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.game-picker { width: 8.75rem; }
+.game-picker .lcd-select { width: 100%; min-height: 44px; }
+
+.screen-power {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+.screen-power > span:first-child {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #425536;
+}
+
+.screen-stats dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  gap: 8px;
+  margin: 0;
+  text-align: center;
+}
+
+.screen-stats dt {
+  margin: 0 0 3px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.screen-stats dd {
+  margin: 0;
+  font-size: clamp(1rem, 2.45vw, 1.65rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+.screen-overlay[hidden] { display: none; }
+
+.screen-overlay[data-mode="ready"] {
+  inset-block-start: 53%;
+  align-content: start;
+  padding-block-start: 0;
+}
+
+.screen-overlay[data-mode="paused"], .screen-overlay[data-mode="over"] {
+  background: #c9d69bdc;
+}
+
+.screen-title {
+  margin: 0;
+  font-size: clamp(.9375rem, 2.25vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: .075em;
+}
+
+.screen-hint {
+  margin: 0;
+  color: var(--lcd-muted);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.touch-hint { display: none; }
+
+@media (pointer: coarse) {
+  .keyboard-hint { display: none; }
+  .touch-hint { display: inline; }
+}
+
+@media (max-width: 560px) {
+  .screen-stats { grid-template-columns: minmax(0, 1fr) max-content; }
+  .screen-stats dl { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 395px) {
+  .screen-stats dl { gap: 4px; }
+  .screen-power { gap: 4px; font-size: .625rem; letter-spacing: 0; }
+  .screen-stats dt { font-size: .625rem; }
+}

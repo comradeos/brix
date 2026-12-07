@@ -1,0 +1,78 @@
+.lcd-picker { position: relative; }
+
+.lcd-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 10px 6px 12px;
+  font-size: .875rem;
+}
+
+.lcd-select:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--lcd-control-active);
+}
+
+.lcd-arrow {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 12px;
+}
+
+.lcd-arrow::before {
+  content: "";
+  width: 2px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    -4px -4px currentColor, -2px -2px currentColor,
+    2px -2px currentColor, 4px -4px currentColor;
+  transform: translateY(2px);
+}
+
+.lcd-select[aria-expanded="true"] .lcd-arrow { transform: rotate(180deg); }
+
+.lcd-options {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 4px) 0 auto;
+  display: grid;
+  gap: 2px;
+  max-height: min(16rem, 48svh);
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--lcd-muted);
+  border-radius: 5px;
+  background: var(--lcd-surface);
+  box-shadow: 0 5px 12px #2837243b;
+}
+
+.lcd-options[hidden] { display: none; }
+
+.lcd-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  font-size: .875rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lcd-option[aria-selected="true"] { background: var(--lcd-control); }
+.lcd-option:is(:hover, :focus-visible) { background: var(--lcd-control-active); }
+
+.lcd-option[aria-selected="true"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--lcd-muted);
+}

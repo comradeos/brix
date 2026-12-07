@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15141d">
+  <meta name="description" content="Play Shapes and Snake in the BRIX pocket arcade.">
+  <title></title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="src/ui/screen.css">
+  <link rel="stylesheet" href="src/ui/lcd-picker.css">
+  <link rel="stylesheet" href="src/games/shapes/settings.css">
+  <script defer src="src/shared/grid.js"></script>
+  <script defer src="src/shared/storage.js"></script>
+  <script defer src="src/shared/sound.js"></script>
+  <script defer src="src/games/shapes/catalog.js"></script>
+  <script defer src="src/games/shapes/game.js"></script>
+  <script defer src="src/games/snake/game.js"></script>
+  <script defer src="src/ui/screen.js"></script>
+  <script defer src="src/ui/lcd-picker.js"></script>
+  <script defer src="src/games/shapes/settings.js"></script>
+  <script defer src="src/games/shapes/mouse.js"></script>
+  <script defer src="src/input.js"></script>
+  <script defer src="src/arcade.js"></script>
+</head>
+<body>
+  <main class="arcade" aria-label="BRIX Block Arcade">
+    <section class="lcd" aria-label="Game console">
+      <div class="screen-stats" aria-label="Game statistics">
+        <div class="screen-power"><span></span><span id="screen-mode">BRIX</span></div>
+        <dl>
+          <div><dt>Score</dt><dd id="score">0000</dd></div>
+          <div><dt>Best</dt><dd id="best">0000</dd></div>
+          <div><dt>Level</dt><dd id="level">01</dd></div>
+        </dl>
+        <div class="screen-controls">
+          <button class="settings-toggle" id="shapes-settings-toggle" type="button"
+            aria-label="Shapes settings" aria-haspopup="dialog"
+            aria-controls="shapes-settings-dialog" title="Shapes settings"></button>
+          <div class="lcd-picker game-picker" id="game-picker">
+            <span class="sr-only" id="game-picker-label">Game</span>
+            <button class="lcd-select" id="game-picker-button" type="button"
+              aria-labelledby="game-picker-label game-picker-value" aria-haspopup="listbox"
+              aria-controls="game-picker-list" aria-expanded="false">
+              <span class="lcd-value" id="game-picker-value">Shapes</span>
+              <span class="lcd-arrow" aria-hidden="true"></span>
+            </button>
+            <div class="lcd-options" id="game-picker-list" role="listbox"
+              aria-labelledby="game-picker-label" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="playfield" id="playfield">
+        <canvas id="board" width="256" height="288" tabindex="-1" aria-label="Shapes playfield">
+          Your browser needs canvas support to display the game.
+        </canvas>
+        <div class="screen-overlay" id="screen-overlay" data-mode="ready">
+          <p class="screen-title" id="screen-title">SHAPES</p>
+          <p class="screen-hint">
+            <span class="keyboard-hint" id="keyboard-hint">Enter to start</span>
+            <span class="touch-hint" id="touch-hint">Tap to start</span>
+          </p>
+        </div>
+      </div>
+      <p class="sr-only" role="status" id="announcement"></p>
+    </section>
+  </main>
+
+  <dialog class="settings-dialog" id="shapes-settings-dialog" aria-labelledby="shapes-settings-title">
+    <form class="settings-form" id="shapes-settings-form">
+      <h2 id="shapes-settings-title">Shapes settings</h2>
+      <div class="settings-field">
+        <span id="shapes-width-label">Field width</span>
+        <div class="lcd-picker" id="shapes-width-picker">
+          <button class="lcd-select" id="shapes-settings-width" type="button" autofocus
+            aria-labelledby="shapes-width-label shapes-width-value" aria-haspopup="listbox"
+            aria-controls="shapes-width-list" aria-expanded="false">
+            <span class="lcd-value" id="shapes-width-value"></span>
+            <span class="lcd-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="lcd-options" id="shapes-width-list" role="listbox"
+            aria-labelledby="shapes-width-label" hidden></div>
+        </div>
+      </div>
+      <fieldset class="shape-settings">
+        <legend>Falling shapes</legend>
+        <div class="shape-options" id="shapes-options"></div>
+      </fieldset>
+
+      <p class="settings-error" id="shapes-settings-error" role="status" hidden>
+        Enable at least one shape.
+      </p>
+      <div class="settings-actions">
+        <p>Width applies next round. Shape settings apply to the next piece.</p>
+        <button type="button" id="shapes-settings-cancel">Cancel</button>
+        <button type="submit" id="shapes-settings-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
