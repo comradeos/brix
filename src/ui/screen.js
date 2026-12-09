@@ -72,6 +72,19 @@
           context.strokeRect(left + .5, top + .5, pixelWidth - 1, pixelHeight - 1);
         }
       },
+      // малює напівпрозорий піксельний фрагмент поверх поля
+      fragment(x, y, width, height, opacity, phase = "dark") {
+        const left = Math.round(x * cellSize);
+        const top = Math.round(y * cellSize);
+        const pixelWidth = Math.max(1, Math.round(width * cellSize));
+        const pixelHeight = Math.max(1, Math.round(height * cellSize));
+        const previousAlpha = context.globalAlpha;
+
+        context.globalAlpha = opacity;
+        context.fillStyle = phases[phase][0];
+        context.fillRect(left, top, pixelWidth, pixelHeight);
+        context.globalAlpha = previousAlpha;
+      },
     };
 
     // налаштовує ширину поля й малює заставку або поточний стан гри

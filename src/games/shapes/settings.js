@@ -75,7 +75,8 @@
       
       // ідентифікатори фігур, позначених у формі
       const enabled = selectedInputs.map((checkbox) => checkbox.value);
-      const settings = game.validateSettings({ width, enabled });
+      const lineClearAnimation = animationPicker.value;
+      const settings = game.validateSettings({ width, enabled, lineClearAnimation });
 
       save.disabled = settings === null;
       error.hidden = settings !== null;
@@ -88,6 +89,11 @@
     // список доступних розмірів поля
     const widthPicker = createLcdPicker("shapes-width-picker",
       widthOptions,
+      updateForm,
+    );
+    // список ефектів очищення рядків
+    const animationPicker = createLcdPicker("shapes-animation-picker",
+      Brix.shapesLineEffects.options,
       updateForm,
     );
     // прапорці для всіх фігур у порядку каталогу
@@ -104,6 +110,7 @@
       onOpen();
       
       widthPicker.setValue(options.width);
+      animationPicker.setValue(options.lineClearAnimation);
       
       for (const checkbox of shapeInputs) {
         checkbox.checked = options.enabled.includes(checkbox.value);
@@ -114,8 +121,11 @@
       dialog.showModal();
     });
 
-    // закриває список ширини разом із вікном налаштувань
-    dialog.addEventListener("close", () => widthPicker.close());
+    // закриває списки разом із вікном налаштувань
+    dialog.addEventListener("close", () => {
+      widthPicker.close();
+      animationPicker.close();
+    });
     form.addEventListener("change", updateForm);
     
     // застосовує дійсні параметри, зберігає їх і повертає фокус на поле

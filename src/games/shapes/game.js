@@ -5,14 +5,16 @@
   const Brix = globalThis.Brix;
   const { WIDTH, HEIGHT, round, inside, randomIndex } = Brix.grid;
   const shapeCatalog = Brix.shapesCatalog;
+  const lineEffects = Brix.shapesLineEffects;
 
   // допустимі значення ширини ігрового поля
   const stackWidths = [10, 12, 16, 20, 30, 40];
 
-  // початкова ширина й набір увімкнених фігур
+  // початкова ширина, набір фігур і ефект очищення рядків
   const defaultShapesSettings = {
     width: stackWidths[0],
     enabled: ["bar", "corner", "square", "tee", "zigzag", "cup"],
+    lineClearAnimation: "none",
   };
 
   // знаходить позначені фігури в порядку каталогу
@@ -40,7 +42,8 @@
     const selected = shapes.map(({ id }) => id);
 
     if (selected.length) {
-      return { width, enabled: selected };
+      const animation = lineEffects.normalize(value?.lineClearAnimation);
+      return { width, enabled: selected, lineClearAnimation: animation };
     }
 
     return null;
@@ -49,6 +52,11 @@
   // замінює набір наступних фігур, коли вибір змінився
   function configureShapes(state, options) {
     const settings = validateShapesSettings(options) ?? defaultShapesSettings;
+    if (state.lineClearAnimation !== settings.lineClearAnimation) {
+      state.lineClearAnimation = settings.lineClearAnimation;
+      state.lineEffects = [];
+    }
+
     const pool = shapePool(settings);
     
     // зберігає чергу, коли фігури й порядок набору не змінилися
@@ -197,15 +205,20 @@
 
     // рядки з хоча б однією порожньою клітинкою після закріплення фігури
     const openRows = [];
-    for (const row of state.rows) {
+    // початкові позиції рядків, що будуть очищені
+    const clearedRows = [];
+    for (const [index, row] of state.rows.entries()) {
       const hasEmptyCell = row.some((cell) => !cell);
 
       if (hasEmptyCell) {
         openRows.push(row);
+      } else {
+        clearedRows.push(index);
       }
     }
 
-    const cleared = HEIGHT - openRows.length;
+    const cleared = clearedRows.length;
+    lineEffects.add(state, clearedRows);
     // додає зверху стільки порожніх рядків, скільки було очищено
     const emptyRows = createEmptyRows(state.width, cleared);
 
@@ -260,6 +273,9 @@
         pool: shapePool(settings),
         bag: [],
         lines: 0,
+        lineClearAnimation: settings.lineClearAnimation,
+        // ефекти, що зараз відтворюються поверх ігрового поля
+        lineEffects: [],
       };
 
       stackSpawn(state);
@@ -269,6 +285,7 @@
     // скорочує інтервал падіння зі зростанням рівня
     delay: (state) => Math.max(105, 650 - (state.level - 1) * 53),
     tick: stackStep,
+    advanceAnimation: lineEffects.advance,
     // обробляє рух, скидання та обертання фігури
     input(state, input) {
       if (input === "left") {
@@ -329,7 +346,7 @@
       }
     },
     // малює поле, закріплені блоки, поточну фігуру і її тінь
-    draw(state, { cell, area }) {
+    draw(state, { cell, area, fragment }) {
       const offset = Math.max(0, (WIDTH - state.width) / 2);
       area(offset, 0, state.width, HEIGHT, true);
       // малює зайняті клітинки рядків зі зміщенням поля
@@ -353,6 +370,8 @@
       for (const { x, y } of pieceCells(state.piece)) {
         cell(x + offset, y, "light");
       }
+
+      lineEffects.draw(state, fragment);
     },
   };
 })();

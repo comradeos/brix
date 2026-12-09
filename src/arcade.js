@@ -83,14 +83,25 @@
   // накопичує час і виконує ігрові кроки з потрібною частотою
   function frame(time) {
     animation = null;
-    elapsed += Math.min(time - lastFrame, 100);
+    const frameTime = Math.min(time - lastFrame, 100);
+    elapsed += frameTime;
     lastFrame = time;
+    const didAdvanceAnimation = game.advanceAnimation?.(state, frameTime) ?? false;
+    let didStep = false;
+
     while (elapsed >= game.delay(state) && mode === "playing") {
       elapsed -= game.delay(state);
       game.tick(state);
       commitGameStep();
+      didStep = true;
     }
+
     if (mode === "playing") {
+      const shouldDrawAnimation = didAdvanceAnimation && !didStep;
+      if (shouldDrawAnimation) {
+        screen.drawBoard(game, state, mode);
+      }
+
       animation = requestAnimationFrame(frame);
     }
   }
@@ -164,10 +175,11 @@
     const shouldResizeReadyBoard = mode === "ready" && state.width !== settings.width;
     if (shouldResizeReadyBoard) {
       state = createRound();
-      draw();
     } else {
       shapesGame.configure(state, settings);
     }
+
+    draw();
   }
 
   // пари з ключів і описів зареєстрованих ігор

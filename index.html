@@ -14,6 +14,7 @@
   <script defer src="src/shared/storage.js"></script>
   <script defer src="src/shared/sound.js"></script>
   <script defer src="src/games/shapes/catalog.js"></script>
+  <script defer src="src/games/shapes/line-effects.js"></script>
   <script defer src="src/games/shapes/game.js"></script>
   <script defer src="src/games/snake/game.js"></script>
   <script defer src="src/ui/screen.js"></script>
@@ -80,6 +81,19 @@
           </button>
           <div class="lcd-options" id="shapes-width-list" role="listbox"
             aria-labelledby="shapes-width-label" hidden></div>
+        </div>
+      </div>
+      <div class="settings-field">
+        <span id="shapes-animation-label">Line clear animation</span>
+        <div class="lcd-picker line-clear-picker" id="shapes-animation-picker">
+          <button class="lcd-select" type="button"
+            aria-labelledby="shapes-animation-label shapes-animation-value" aria-haspopup="listbox"
+            aria-controls="shapes-animation-list" aria-expanded="false">
+            <span class="lcd-value" id="shapes-animation-value">None</span>
+            <span class="lcd-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="lcd-options" id="shapes-animation-list" role="listbox"
+            aria-labelledby="shapes-animation-label" hidden></div>
         </div>
       </div>
       <fieldset class="shape-settings">

@@ -58,6 +58,8 @@
   font-weight: 700;
 }
 
+.line-clear-picker .lcd-select { min-width: 8.75rem; }
+
 .shape-settings {
   min-width: 0;
   margin: 0;
